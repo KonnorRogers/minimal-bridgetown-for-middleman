@@ -9,7 +9,7 @@ task default: :deploy
 # Standard set of tasks, which you can customize if you wish:
 #
 desc "Build the Bridgetown site for deployment"
-task :deploy => [:clean, "frontend:build"] do
+task :deploy => [:clean] do
   Bridgetown::Commands::Build.start
 end
 
@@ -22,19 +22,6 @@ end
 desc "Runs the clean command"
 task :clean do
   Bridgetown::Commands::Clean.start
-end
-
-namespace :frontend do
-  desc "Build the frontend with esbuild for deployment"
-  task :build do
-    sh "npm run esbuild"
-  end
-
-  desc "Watch the frontend with esbuild during development"
-  task :dev do
-    sh "npm run esbuild-dev"
-  rescue Interrupt
-  end
 end
 
 #
