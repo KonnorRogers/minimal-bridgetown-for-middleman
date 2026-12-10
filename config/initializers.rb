@@ -29,4 +29,14 @@ Bridgetown.configure do |config|
 
   # Custom markdown processor
   # markdown "CommonmarkerParser"
+
+  # This is what make "chapters" a collection and "queryable"
+  collections do
+    chapters do
+      output true
+      # https://www.bridgetownrb.com/docs/content/permalinks
+      # /chapters/01-intro for example. you'll probably want to "tune" this.
+      permalink "simple"
+    end
+  end
 end
